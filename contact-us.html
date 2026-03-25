@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Rice Shower</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* RICE SHOWER COMPONENT PALETTE */
+        :root {
+            --deep-black: #1a1625;    /* Outfit Base */
+            --crisp-white: #ffffff;   /* Apron/Detailing */
+            --royal-blue: #2b4c91;    /* Rose Accents */
+            --pastel-blue: #a3b8d7;   /* Hair Accessories */
+            --lavender: #d1c4e9;      /* Complementary Tone */
+            --soft-pink: #f8bbd0;     /* Eye/Hair Accent */
+            --silver: #e0e0e0;        /* Complementary Tone */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #0b0b1a;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NAVIGATION --- */
+        .main-nav {
+            background-color: #3b1e54; 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            height: 45px;
+            padding: 0 40px;
+            align-items: center;
+            border-bottom: 2px solid #5a2d82;
+            box-sizing: border-box;
+        }
+
+        .shop-title {
+            color: #d1b3ff;
+            font-weight: 900;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a, .nav-icons a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #b388ff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover, .nav-icons a:hover { color: #b388ff; }
+
+        /* CONTACT CARD */
+        .contact-container {
+            max-width: 1000px;
+            margin: auto;
+            background: var(--crisp-white);
+            border-radius: 20px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .header-bar {
+            background-color: var(--deep-black);
+            color: var(--crisp-white);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--royal-blue);
+        }
+
+        .info-side { flex: 1; background: #fafafa; border-right: 1px solid #eee; }
+        .form-side { flex: 1.5; }
+        .padding { padding: 40px; }
+
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .info-item i { color: var(--royal-blue); font-size: 1.2rem; }
+        .info-item p { margin: 0; color: var(--deep-black); font-weight: 500; }
+
+        .input-row { display: flex; gap: 15px; margin-bottom: 15px; }
+        input, textarea {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--silver);
+            border-radius: 30px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        input:focus { border-color: var(--royal-blue); }
+
+        .captcha-box {
+            background: var(--deep-black);
+            color: var(--pastel-blue);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        .submit-btn {
+            background: var(--royal-blue);
+            color: var(--crisp-white);
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            float: right;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: var(--deep-black); color: var(--soft-pink); }
+
+        @media (max-width: 800px) { .contact-container { flex-direction: column; margin: 20px; } }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-links">
+            <a href="trainingWEB.php">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact-us.html" class="active">Contact Us</a>
+            <a href="#">Shop</a>
+            <a href="admin.php">Admin</a>
+        </div>
+        <div class="shop-title">UMA-MUSUME RICE SHOWER SHOP</div>
+        <div class="nav-icons">
+            <a href="#"><i class="fa-regular fa-user"></i> Profile</a>
+            <a href="#"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+        </div>
+    </nav>
+
+    <div class="contact-container">
+        <div class="info-side">
+            <div class="header-bar">Contact Info</div>
+            <div class="padding">
+                <div class="info-item"><i class="fa fa-phone"></i> <p>+63 917 198 4873</p></div>
+                <div class="info-item"><i class="fa fa-envelope"></i> <p>rice.shower@example.ph</p></div>
+                <div class="info-item"><i class="fa fa-map-marker"></i> <p>Manila, Philippines</p></div>
+            </div>
+        </div>
+
+        <div class="form-side">
+            <div class="header-bar">Send a Message</div>
+            <div class="padding">
+                <form id="contactForm" action="save_message.php" method="POST">
+                    <div class="input-row">
+                        <input type="text" name="first_name" placeholder="First Name" required>
+                        <input type="text" name="last_name" placeholder="Last Name">
+                    </div>
+                    <div class="input-row">
+                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <textarea name="message" rows="4" placeholder="Your Message..." style="margin-bottom:15px;" required></textarea>
+
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="captcha-box" id="captcha"></div>
+                        <input type="text" id="captchaInput" style="width:120px;" placeholder="Verify" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentCaptcha = "";
+
+        function resetCaptcha() {
+            const chars = "abcdefghkmnpqrstuvwxyz23456789";
+            let displayCode = "";
+            currentCaptcha = "";
+            for (let i = 0; i < 5; i++) {
+                let char = chars.charAt(Math.floor(Math.random() * chars.length));
+                currentCaptcha += char;
+                displayCode += char + " ";
+            }
+            document.getElementById("captcha").innerText = displayCode.trim();
+        }
+
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            const userInput = document.getElementById("captchaInput").value.toLowerCase().replace(/\s/g, '');
+            
+            // Check if captcha matches before sending to PHP
+            if (userInput !== currentCaptcha) {
+                e.preventDefault(); // STOP the form from sending
+                alert("Captcha incorrect! Please try again.");
+                resetCaptcha();
+                document.getElementById("captchaInput").value = "";
+            }
+            // If correct, it will naturally proceed to save_message.php
+        });
+
+        window.onload = resetCaptcha;
+    </script>
+</body>
+</html>

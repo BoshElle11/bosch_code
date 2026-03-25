@@ -1,0 +1,172 @@
+/* --- RESET & BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body.uma-theme {
+    background-color: #0b0b1a; /* Dark background matching your shop */
+    color: white;
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- NAVIGATION WITH HOVER EFFECTS --- */
+.main-nav {
+    background-color: #3b1e54; 
+    position: sticky;
+    top: 0;                /* REQUIRED: This makes it stay at the top */
+    z-index: 1000;         /* Ensures it stays above the page content */
+    display: flex;
+    justify-content: space-between;
+    height: 45px;          /* Adjusted height to match the slim pic 2 */
+    padding: 0 40px;       /* Set vertical padding to 0 to respect the 45px height */
+    align-items: center;
+    border-bottom: 2px solid #5a2d82;
+    box-sizing: border-box; /* Ensures the border doesn't add extra height */
+}
+
+.shop-title {
+    color: #d1b3ff;
+    font-weight: 900;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.nav-links a, .nav-icons a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Hover underline animation */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #b388ff;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover, .nav-icons a:hover {
+    color: #b388ff;
+}
+
+/* --- LAYOUT STRUCTURE --- */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 20px;
+}
+
+.about-grid {
+    display: flex;
+    position: relative;
+    align-items: flex-start; /* Keeps the text container at the top */
+}
+
+/* --- LEFT SIDE: IMAGE & STAR --- */
+.image-container {
+    position: relative;
+    flex: 1.2;
+}
+
+.main-img {
+    width: 100%;
+    max-width: 480px;
+    display: block;
+    border: 3px solid white; /* White border from your screenshot */
+    margin-top: 60px;        /* MOVES IMAGE DOWN to make room for the title */
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+/* --- THE STAR ICON (BURST) --- */
+.star-icon {
+    position: absolute;
+    top: -10px;
+    left: -40px;
+    width: 110px;
+    height: 110px;
+    /* Purple burst pattern */
+    background: repeating-conic-gradient(
+        from 0deg, 
+        #b388ff 0deg 15deg, 
+        transparent 15deg 30deg
+    );
+    border-radius: 50%;
+    z-index: 5; /* Sits behind the title text */
+    opacity: 0.8;
+    animation: spinStar 12s linear infinite; /* Subtle rotation */
+}
+
+@keyframes spinStar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- THE TITLE (ABOUT US) AT THE TOP --- */
+.overlap-text {
+    position: absolute;
+    top: 0;                /* Snaps to the very top of the grid */
+    left: 35%;             /* Overlaps from photo into the right side */
+    font-size: 110px;
+    font-weight: 900;
+    color: white;
+    white-space: nowrap;
+    z-index: 100;          /* Stays on the very top layer */
+    text-shadow: 4px 4px 15px rgba(0,0,0,0.9);
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+/* --- RIGHT SIDE: TEXT CONTENT --- */
+.text-container {
+    flex: 1;
+    padding-left: 100px;
+    padding-top: 160px;    /* Pushes content down so it doesn't hide behind 'ABOUT US' */
+}
+
+.character-name {
+    color: #b388ff;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.text-container p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #ccc;
+    font-size: 16px;
+}
+
+/* --- BUTTON STYLE & HOVER --- */
+.shop-btn {
+    display: inline-block;
+    padding: 12px 35px;
+    border: 2px solid #b388ff;
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.shop-btn:hover {
+    background: #b388ff;
+    color: #0b0b1a;
+    box-shadow: 0 0 15px rgba(179, 136, 255, 0.4);
+}
